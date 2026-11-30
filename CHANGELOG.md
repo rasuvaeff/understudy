@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Fixed:** Psalm 7.24 resolves literal member names in `$property->{$name}()`
+  calls and flags the 8.4-only `ReflectionProperty` members (`isAbstract`,
+  `getHooks`, `hasHooks`, `isPrivateSet`, `isProtectedSet`) as undefined under
+  8.3 analysis. The calls now go through the same member-name-as-parameter
+  idiom the runtime `Forwarder` already uses — no behavior change.
+
 ## 1.2.3 — 2026-11-27
 
 - Docs: the agent skill states the supported PHP range 8.3–8.6.

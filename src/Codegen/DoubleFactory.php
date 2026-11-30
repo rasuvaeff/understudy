@@ -307,7 +307,7 @@ final class DoubleFactory
 
         foreach ($targets as $target) {
             foreach ($target->getProperties() as $property) {
-                if (!$property->{$isAbstract}()) {
+                if (!self::propertyFlag($property, $isAbstract)) {
                     continue;
                 }
 
@@ -324,8 +324,11 @@ final class DoubleFactory
                     );
                 }
 
+                /** @var mixed $hooksValue */
+                $hooksValue = self::propertyMember($property, $getHooks, []);
+                \assert(is_array($hooksValue));
                 /** @var array<non-empty-string, \ReflectionMethod> $hooks */
-                $hooks = $property->{$getHooks}();
+                $hooks = $hooksValue;
                 $get = $hooks['get'] ?? null;
 
                 if ($get !== null && $get->returnsReference()) {
@@ -672,5 +675,36 @@ final class DoubleFactory
             $signature->returnType,
             $statement,
         );
+    }
+
+    /**
+     * Calls an 8.4-only `ReflectionProperty` flag. The member name arrives as
+     * a parameter, not a literal, so an analyser running on 8.3 cannot resolve
+     * a method the platform does not have there; on 8.3 no property can be
+     * abstract, and `unifyAbstractHooks()` answers empty before reaching here.
+     * Same idiom as `Runtime\Forwarder::propertyFlag()`.
+     *
+     * @param non-empty-string $member
+     */
+    private static function propertyFlag(\ReflectionProperty $property, string $member): bool
+    {
+        /** @var mixed $answer */
+        $answer = $property->{$member}();
+
+        return $answer === true;
+    }
+
+    /**
+     * Calls an 8.4-only `ReflectionProperty` member that returns a value.
+     *
+     * @param non-empty-string $member
+     * @param list<mixed>      $args
+     */
+    private static function propertyMember(\ReflectionProperty $property, string $member, array $args): mixed
+    {
+        /** @var mixed $value */
+        $value = $property->{$member}(...$args);
+
+        return $value;
     }
 }
