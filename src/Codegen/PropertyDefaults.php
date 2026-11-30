@@ -70,12 +70,28 @@ final class PropertyDefaults
         // among them on purpose: it forbids a subclass from redeclaring the
         // property, not the outside world from writing it.
         foreach (['hasHooks', 'isPrivateSet', 'isProtectedSet'] as $check) {
-            if (method_exists($property, $check) && $property->{$check}()) {
+            if (method_exists($property, $check) && self::propertyFlag($property, $check)) {
                 return false;
             }
         }
 
         return true;
+    }
+
+    /**
+     * Calls an 8.4-only `ReflectionProperty` flag. The member name arrives as
+     * a parameter, not a literal, so an analyser running on 8.3 cannot resolve
+     * a method the platform does not have there; on 8.3 no property can carry
+     * the flags checked above. Same idiom as `Runtime\Forwarder::propertyFlag()`.
+     *
+     * @param non-empty-string $member
+     */
+    private static function propertyFlag(\ReflectionProperty $property, string $member): bool
+    {
+        /** @var mixed $answer */
+        $answer = $property->{$member}();
+
+        return $answer === true;
     }
 
     private static function hasDefault(\ReflectionType $type): bool
