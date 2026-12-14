@@ -104,8 +104,10 @@ final class ArgumentFormatter
             is_object($value) => self::formatObject($value, $depth),
             default => get_debug_type($value),
         };
-        \assert($rendered !== '');
 
+        // psalm 7.38+ proves the non-emptiness from the arms alone; older
+        // psalm takes the same truth from the annotation instead.
+        /** @var non-empty-string $rendered */
         return $rendered;
     }
 

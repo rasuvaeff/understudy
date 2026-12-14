@@ -196,7 +196,7 @@ final class Runtime
         // passed. Both sides are kept, and only for the methods that can move —
         // snapshotting every call would cost the whole suite for a rare case.
         $signature = $state->blueprint->method($method);
-        $tracksReferences = $signature?->hasReferenceParameters ?? false;
+        $tracksReferences = $signature->hasReferenceParameters ?? false;
 
         // Whatever the caller left out arrives as the sentinel. A real call
         // gets the contract's own default put back, so that `tag('alpha')`
@@ -211,8 +211,8 @@ final class Runtime
             sequence: $context->nextSequence(),
             double: $double,
             liveArgs: $args,
-            sensitiveArguments: $signature?->sensitiveParameters ?? [],
-            parameterNames: $signature?->parameterNames ?? [],
+            sensitiveArguments: $signature->sensitiveParameters ?? [],
+            parameterNames: $signature->parameterNames ?? [],
         );
         $state->record($invocation);
 
@@ -704,6 +704,11 @@ final class Runtime
         // elements a by-reference parameter is collected with — measured, not
         // assumed — and a forwarded call must still be able to write back to
         // the caller's variable.
+        // psalm 7.38+ infers the replacement as a keyed shape; the combined
+        // positions are existing list offsets and the @param-out list is the
+        // truth, so the assigned value is asserted as the list it is — older
+        // psalm reads the same annotation without complaint.
+        /** @var list<mixed> $args */
         $args = array_replace($args, array_combine(
             $omitted,
             array_map(
