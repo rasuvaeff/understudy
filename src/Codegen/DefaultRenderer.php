@@ -160,9 +160,12 @@ final class DefaultRenderer
             return null;
         }
 
+        // psalm 7.38+ refines the pair out of str_contains() itself;
+        // older psalm reads the same shape from the annotation instead.
+        /** @var list{string, string} $parts */
         $parts = explode('::', $name, 2);
         $class = $parts[0];
-        $constant = $parts[1] ?? '';
+        $constant = $parts[1];
         $declaring = $parameter->getDeclaringClass();
 
         if (\in_array(strtolower($class), ['self', 'static', 'parent'], strict: true)) {

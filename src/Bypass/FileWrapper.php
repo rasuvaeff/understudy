@@ -232,7 +232,10 @@ final class FileWrapper
     }
 
     /**
-     * @return resource|false
+     * Always casts: the underlying handle is handed out as-is, the
+     * `false` of the wrapper contract never occurs here.
+     *
+     * @return resource
      */
     public function stream_cast()
     {

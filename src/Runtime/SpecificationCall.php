@@ -60,6 +60,7 @@ final readonly class SpecificationCall
      */
     public function asSpecification(): self
     {
+        /** @var mixed $argument */
         foreach ($this->args as $position => $argument) {
             if (\is_array($argument)) {
                 self::rejectNestedMatchers($this->method, $position, $argument, 0);
@@ -75,7 +76,7 @@ final readonly class SpecificationCall
         // times reads as three different doubts about the same thing.
         $optional = DoubleFactory::blueprintOfGenerated($this->double::class)
             ?->method($this->method)
-            ?->optionalParameters ?? [];
+            ->optionalParameters ?? [];
         $args = $this->args;
         $count = count($args);
 
