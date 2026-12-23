@@ -57,6 +57,9 @@ final class DoubleState
     /** @var array<non-empty-string, ReferenceSlot> */
     private array $referenceSlots = [];
 
+    /** @var array<non-empty-string, true> slots holding a reference into the real object */
+    private array $forwardedSlots = [];
+
     /**
      * What the code under test wrote into rendered hooked properties. Kept
      * apart from a written-flags map on purpose: `null` is a value someone
@@ -229,6 +232,12 @@ final class DoubleState
      */
     public function referenceSlot(string $method, mixed $seed, bool $replace): ReferenceSlot
     {
+        if ($replace && isset($this->forwardedSlots[$method])) {
+            // The slot is the real object's own storage; writing a configured
+            // answer into it would overwrite the real object's state.
+            unset($this->referenceSlots[$method], $this->forwardedSlots[$method]);
+        }
+
         $slot = $this->referenceSlots[$method] ??= new ReferenceSlot();
 
         if ($replace || !($this->seededSlots[$method] ?? false)) {
@@ -237,6 +246,22 @@ final class DoubleState
         }
 
         return $slot;
+    }
+
+    /**
+     * Makes the reference a forwarded call returned the one the generated
+     * method hands out, so that a write reaches the real object.
+     *
+     * Replaced on every forwarded call, unlike a seeded slot: the reference may
+     * depend on the arguments, as in `&row(int $id)`.
+     *
+     * @param non-empty-string $method
+     */
+    public function forwardReferenceSlot(string $method, ReferenceSlot $slot): void
+    {
+        $this->referenceSlots[$method] = $slot;
+        $this->seededSlots[$method] = true;
+        $this->forwardedSlots[$method] = true;
     }
 
     /**
@@ -323,6 +348,16 @@ final class DoubleState
 
         foreach ($registered as $existing) {
             if (!$existing->specEquals($incoming)) {
+                continue;
+            }
+
+            // Two counted claims told apart by their where() guards do compose.
+            // The incoming guard cannot be compared: `->where()` is chained
+            // onto an expectation that is already registered here. If it never
+            // comes, the newer claim takes every match and the older one is
+            // reported as unmet, so nothing passes silently — which is not
+            // true of a stub, and stubs stay refused.
+            if ($incomingCounts && $existing->cardinality() !== null && $existing->isGuarded()) {
                 continue;
             }
 

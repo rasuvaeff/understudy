@@ -83,7 +83,9 @@ final class TypeRenderer
      */
     public static function returnType(?\ReflectionType $type, ?\ReflectionClass $declaringClass = null): string
     {
-        return $type instanceof \ReflectionType ? self::resolveParent(self::render($type), $declaringClass) : 'mixed';
+        return $type instanceof \ReflectionType
+            ? self::resolveSelf(self::resolveParent(self::render($type), $declaringClass), $declaringClass)
+            : 'mixed';
     }
 
     /**
@@ -133,12 +135,14 @@ final class TypeRenderer
     }
 
     /**
-     * Replaces the `self` keyword in a parameter type with the class it names.
+     * Replaces the `self` keyword with the class it names.
      *
      * Inside the generated class `self` is the generated class — a subclass of
      * the target — so a parameter written through would accept less than the
-     * contract does, and PHP rejects the override as narrowed. A return keeps
-     * the keyword: there a subclass is a legal narrowing.
+     * contract does, and PHP rejects the override as narrowed. For a return the
+     * keyword would be legal, and it would still be wrong: the default for
+     * `: self` is a double of the contract it names, and a bare `self` names
+     * no class to double.
      *
      * PHP 8.5 resolves `self` in Reflection for a class or an interface; 8.3
      * and 8.4 do not, and no version does for a method that came from a trait.

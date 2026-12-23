@@ -12,10 +12,13 @@ use Rasuvaeff\Understudy\Codegen\ParameterUnifier;
 use Rasuvaeff\Understudy\Codegen\ReturnTypeUnifier;
 use Rasuvaeff\Understudy\Codegen\TargetUnifier;
 use Rasuvaeff\Understudy\Codegen\TypeRenderer;
+use Rasuvaeff\Understudy\Exception\ConflictingExpectation;
 use Rasuvaeff\Understudy\Exception\InvalidCallSpecification;
 use Rasuvaeff\Understudy\Exception\StrictModeViolation;
 use Rasuvaeff\Understudy\Exception\VerificationFailed;
 use Rasuvaeff\Understudy\Expectation\Expectation;
+use Rasuvaeff\Understudy\Runtime\DoubleState;
+use Rasuvaeff\Understudy\Tests\Fixture\Book;
 use Rasuvaeff\Understudy\Tests\Fixture\BookRepository;
 use Rasuvaeff\Understudy\Tests\Fixture\Ref\Registry;
 use Rasuvaeff\Understudy\Tests\Fixture\VariadicSink;
@@ -25,6 +28,7 @@ use Rasuvaeff\Understudy\WhenBuilder;
 use Testo\Assert;
 use Testo\Assert\ExpectNoAssertions;
 use Testo\Codecov\Covers;
+use Testo\Data\DataProvider;
 use Testo\Expect;
 use Testo\Lifecycle\AfterTest;
 use Testo\Test;
@@ -47,6 +51,7 @@ use function Rasuvaeff\Understudy\when;
 #[Covers(MethodSignature::class)]
 #[Covers(WhenBuilder::class)]
 #[Covers(Expectation::class)]
+#[Covers(DoubleState::class)]
 #[Covers(InvalidCallSpecification::class)]
 #[Covers(Understudy::class)]
 #[Covers(Verifier::class)]
@@ -134,6 +139,65 @@ final class WhereTest
             times: 2,
             where: fn(string $name, int $weight) => $weight >= 10,
         );
+    }
+
+    public function twoClaimsToldApartByTheirGuardsAreCountedSeparately(): void
+    {
+        $repository = Understudy::for(BookRepository::class);
+        expect(fn() => $repository->find(Arg::any()))->where(static fn(int $id): bool => $id > 0)->returns(new Book('Dune'));
+        expect(fn() => $repository->find(Arg::any()))->where(static fn(int $id): bool => $id < 0)->returns(null);
+
+        Assert::same($repository->find(5)?->title, 'Dune');
+        Assert::null($repository->find(-5));
+
+        Understudy::verifyAll();
+    }
+
+    /** A plain claim takes every match, and the guarded one has to say it starved. */
+    public function aPlainClaimAfterAGuardedOneLeavesTheGuardedOneUnmet(): void
+    {
+        $repository = Understudy::for(BookRepository::class);
+        expect(fn() => $repository->find(Arg::any()))->where(static fn(int $id): bool => $id > 0);
+        expect(fn() => $repository->find(Arg::any()));
+        $repository->find(5);
+
+        Expect::exception(VerificationFailed::class)->withMessageContaining('where(…)');
+
+        Understudy::verifyAll();
+    }
+
+    /** Stepping over the guarded claim must not end the search for a real duplicate. */
+    public function aSecondPlainClaimIsRefusedBehindAGuardedOne(): void
+    {
+        $repository = Understudy::for(BookRepository::class);
+        expect(fn() => $repository->find(Arg::any()))->where(static fn(int $id): bool => $id > 0);
+        expect(fn() => $repository->find(Arg::any()));
+
+        Expect::exception(ConflictingExpectation::class);
+
+        expect(fn() => $repository->find(Arg::any()));
+    }
+
+    #[DataProvider('collisionsWithAGuardProvider')]
+    public function aStubStillCollidesWithAGuardedRegistration(bool $stubFirst): void
+    {
+        $repository = Understudy::for(BookRepository::class);
+        $guard = static fn(int $id): bool => $id > 0;
+        $stubFirst
+            ? when(fn() => $repository->find(Arg::any()))->where($guard)
+            : expect(fn() => $repository->find(Arg::any()))->where($guard);
+
+        Expect::exception(ConflictingExpectation::class);
+
+        $stubFirst
+            ? expect(fn() => $repository->find(Arg::any()))
+            : when(fn() => $repository->find(Arg::any()));
+    }
+
+    public static function collisionsWithAGuardProvider(): iterable
+    {
+        yield 'claim after a guarded stub' => [true];
+        yield 'stub after a guarded claim' => [false];
     }
 
     public function aSecondWhereIsRefusedWhereItIsWritten(): void
