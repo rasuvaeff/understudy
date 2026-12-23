@@ -97,6 +97,13 @@ variable in the root `Makefile`, not by flags typed at a prompt. Understudy
 `v1.0.0` (`d044131`), Mockery 1.6.15, Prophecy 1.26.1, PHPUnit 12.5.36.
 Taken 2026-09-27.
 
+**Re-verified for the v1.2.4 tag on 2026-12-23.** Three runs each of `v1.0.0`,
+`v1.2.3` and the candidate, alternating in one sitting. Against `v1.2.3` our
+medians moved by −4.7% to +1.9%, and the other libraries by −4.5% to +1.9%, so
+nothing is attributable to this release and the timings are left unchanged.
+Memory per double is the same as in `v1.2.3`; the table below now carries the
+635–650 B it has been since `v1.2.0`.
+
 **Re-verified for the v1.1.0 tag on 2026-10-13**, and left unchanged. Inline
 forwarding (#150) rewrote dispatch's forwarding branch and put two integer
 writes and a `try`/`finally` on every matched-with-action call, so the figures
@@ -253,7 +260,7 @@ Deterministic: three runs per side, identical to the byte.
 
 | library | first double of a contract | each further double |
 |---|---|---|
-| understudy | 4.7 KB (`Clock`), 17.4 KB (`Ledger`) | **571–586 B** |
+| understudy | 4.8 KB (`Clock`), 19.3 KB (`Ledger`) | **635–650 B** |
 | Mockery | 126.3 KB, 140.8 KB | 513 B |
 | Prophecy | 13.5 KB, 35.5 KB | ~8.5 KB |
 | PHPUnit | 9.5 KB, 134.6 KB | ~1.25 KB |
@@ -270,11 +277,12 @@ the movement is code:
 | after #16 (dispatch) | 450 B | 435 B |
 | at `442da10`, before 0.2.0 | 482 B | 467 B |
 | `v1.0.0` | 586 B | 571 B |
+| `v1.2.0` | 650 B | 635 B |
 
-The last row is another 32 bytes, over the same range that carries the #23
+The `442da10` row is another 32 bytes, over the same range that carries the #23
 creation regression. It has not been attributed to a single change.
 
-The last step is the price of the dispatch work: #16 keeps a second,
+The "after #16" row is the price of the dispatch work: #16 keeps a second,
 reverse-ordered list of expectations so that matching does not rebuild one per
 call, and that list costs about 32 bytes per live double. Against 0.93µs off
 every call, on a test holding a few hundred doubles, that is a trade worth

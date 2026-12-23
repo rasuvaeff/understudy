@@ -2,7 +2,7 @@
     "classes": [
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Arg",
             "kind": "class",
@@ -497,7 +497,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Bypass\\FileWrapper",
             "kind": "class",
@@ -841,7 +841,7 @@
                     "static": false,
                     "params": [],
                     "returnType": null,
-                    "summary": "",
+                    "summary": "Always casts: the underlying handle is handed out as-is, the\n`false` of the wrapper contract never occurs here.",
                     "description": "",
                     "throws": [],
                     "throwsInBody": false,
@@ -849,7 +849,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 237
+                    "startLine": 240
                 },
                 {
                     "name": "stream_stat",
@@ -864,7 +864,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 252
+                    "startLine": 255
                 },
                 {
                     "name": "stream_close",
@@ -879,7 +879,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 259
+                    "startLine": 262
                 },
                 {
                     "name": "stream_set_option",
@@ -894,7 +894,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 272
+                    "startLine": 275
                 },
                 {
                     "name": "url_stat",
@@ -924,7 +924,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 282
+                    "startLine": 285
                 },
                 {
                     "name": "unlink",
@@ -947,7 +947,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 293
+                    "startLine": 296
                 },
                 {
                     "name": "rename",
@@ -977,7 +977,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 298
+                    "startLine": 301
                 },
                 {
                     "name": "mkdir",
@@ -1014,7 +1014,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 303
+                    "startLine": 306
                 },
                 {
                     "name": "rmdir",
@@ -1037,7 +1037,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 308
+                    "startLine": 311
                 },
                 {
                     "name": "dir_opendir",
@@ -1060,7 +1060,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 313
+                    "startLine": 316
                 },
                 {
                     "name": "dir_readdir",
@@ -1075,7 +1075,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 327
+                    "startLine": 330
                 },
                 {
                     "name": "dir_rewinddir",
@@ -1090,7 +1090,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 334
+                    "startLine": 337
                 },
                 {
                     "name": "dir_closedir",
@@ -1105,7 +1105,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 342
+                    "startLine": 345
                 },
                 {
                     "name": "stream_metadata",
@@ -1142,7 +1142,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 355
+                    "startLine": 358
                 }
             ],
             "constants": [
@@ -1159,7 +1159,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Bypass\\FinalStripper",
             "kind": "class",
@@ -1219,7 +1219,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Captor",
             "kind": "class",
@@ -1347,7 +1347,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Cardinality",
             "kind": "class",
@@ -1540,7 +1540,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\Blueprint",
             "kind": "class",
@@ -1677,7 +1677,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\DefaultRenderer",
             "kind": "class",
@@ -1737,7 +1737,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\DnfType",
             "kind": "class",
@@ -1828,7 +1828,7 @@
                         },
                         {
                             "name": "declaringClass",
-                            "type": "?ReflectionClass",
+                            "type": "\\ReflectionClass<object>|null",
                             "description": "",
                             "default": "NULL",
                             "variadic": false
@@ -1843,7 +1843,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 61
+                    "startLine": 63
                 },
                 {
                     "name": "satisfies",
@@ -1866,7 +1866,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 70
+                    "startLine": 72
                 },
                 {
                     "name": "accepts",
@@ -1896,7 +1896,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 99
+                    "startLine": 101
                 },
                 {
                     "name": "acceptsStrictly",
@@ -1919,7 +1919,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 114
+                    "startLine": 116
                 },
                 {
                     "name": "render",
@@ -1934,7 +1934,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 131
+                    "startLine": 133
                 },
                 {
                     "name": "renderedBranches",
@@ -1949,7 +1949,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 147
+                    "startLine": 149
                 },
                 {
                     "name": "branchSatisfies",
@@ -1979,7 +1979,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 159
+                    "startLine": 161
                 },
                 {
                     "name": "atomSatisfies",
@@ -2009,7 +2009,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 180
+                    "startLine": 182
                 },
                 {
                     "name": "atomIsInterface",
@@ -2032,7 +2032,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 224
+                    "startLine": 226
                 },
                 {
                     "name": "atomClass",
@@ -2055,7 +2055,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 234
+                    "startLine": 236
                 }
             ],
             "constants": [
@@ -2078,7 +2078,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\DoubleFactory",
             "kind": "class",
@@ -2230,7 +2230,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\MethodSignature",
             "kind": "class",
@@ -2424,7 +2424,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\ParameterUnifier",
             "kind": "class",
@@ -2551,7 +2551,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\PropertyDefaults",
             "kind": "class",
@@ -2604,7 +2604,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\PropertySignature",
             "kind": "class",
@@ -2694,7 +2694,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\ReturnTypeUnifier",
             "kind": "class",
@@ -2807,7 +2807,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\TargetUnifier",
             "kind": "class",
@@ -2873,7 +2873,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 396
+                    "startLine": 400
                 }
             ],
             "constants": [],
@@ -2883,7 +2883,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Codegen\\TypeRenderer",
             "kind": "class",
@@ -2918,7 +2918,7 @@
                         },
                         {
                             "name": "declaringClass",
-                            "type": "?ReflectionClass",
+                            "type": "\\ReflectionClass<object>|null",
                             "description": "",
                             "default": "NULL",
                             "variadic": false
@@ -2933,7 +2933,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 34
+                    "startLine": 36
                 },
                 {
                     "name": "acceptsMatcher",
@@ -2956,7 +2956,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 72
+                    "startLine": 74
                 },
                 {
                     "name": "returnType",
@@ -2971,7 +2971,7 @@
                         },
                         {
                             "name": "declaringClass",
-                            "type": "?ReflectionClass",
+                            "type": "\\ReflectionClass<object>|null",
                             "description": "",
                             "default": "NULL",
                             "variadic": false
@@ -2986,7 +2986,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 84
+                    "startLine": 88
                 }
             ],
             "constants": [
@@ -3003,7 +3003,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Defaults\\DefaultFactories",
             "kind": "class",
@@ -3108,7 +3108,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Defaults\\TypeDefaultResolver",
             "kind": "class",
@@ -3247,7 +3247,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\AmbiguousDefaultFactory",
             "kind": "class",
@@ -3307,7 +3307,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\BypassUnavailable",
             "kind": "class",
@@ -3413,7 +3413,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\CannotWire",
             "kind": "class",
@@ -3658,7 +3658,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\ConflictingExpectation",
             "kind": "class",
@@ -3778,7 +3778,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\ContextOwnershipViolation",
             "kind": "class",
@@ -3823,7 +3823,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\ForgottenDouble",
             "kind": "class",
@@ -4029,7 +4029,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\ForwardingTargetMismatch",
             "kind": "class",
@@ -4156,7 +4156,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\InvalidCallSpecification",
             "kind": "class",
@@ -4741,7 +4741,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\InvalidDefaultValue",
             "kind": "class",
@@ -4801,7 +4801,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\InvalidSpecificationArgument",
             "kind": "class",
@@ -5070,7 +5070,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\MatcherLeaked",
             "kind": "class",
@@ -5137,7 +5137,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\NeverMethodCalled",
             "kind": "class",
@@ -5257,7 +5257,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\NoDefaultValue",
             "kind": "class",
@@ -5324,7 +5324,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\NothingCaptured",
             "kind": "class",
@@ -5377,7 +5377,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\OriginalCallUnavailable",
             "kind": "class",
@@ -5460,7 +5460,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\OriginalReturnTypeViolation",
             "kind": "class",
@@ -5557,7 +5557,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\OutcomeUnavailable",
             "kind": "class",
@@ -5640,7 +5640,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\StrictModeViolation",
             "kind": "class",
@@ -5707,7 +5707,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\UnderstudyError",
             "kind": "interface",
@@ -5756,7 +5756,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\UnsupportedTarget",
             "kind": "class",
@@ -5876,7 +5876,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Exception\\VerificationFailed",
             "kind": "class",
@@ -5963,7 +5963,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\ExpectBuilder",
             "kind": "class",
@@ -6011,7 +6011,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Expectation\\Action",
             "kind": "interface",
@@ -6069,7 +6069,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Expectation\\ArgumentFormatter",
             "kind": "class",
@@ -6152,7 +6152,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Expectation\\ComputeAnswer",
             "kind": "class",
@@ -6219,7 +6219,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Expectation\\Expectation",
             "kind": "class",
@@ -6321,6 +6321,21 @@
                     "startLine": 169
                 },
                 {
+                    "name": "isGuarded",
+                    "static": false,
+                    "params": [],
+                    "returnType": "bool",
+                    "summary": "",
+                    "description": "",
+                    "throws": [],
+                    "throwsInBody": false,
+                    "inheritedFrom": null,
+                    "see": [],
+                    "deprecated": null,
+                    "attributes": [],
+                    "startLine": 179
+                },
+                {
                     "name": "captureFrom",
                     "static": false,
                     "params": [
@@ -6341,7 +6356,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 212
+                    "startLine": 217
                 },
                 {
                     "name": "setAction",
@@ -6371,7 +6386,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 233
+                    "startLine": 238
                 },
                 {
                     "name": "hasAction",
@@ -6386,7 +6401,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 250
+                    "startLine": 255
                 },
                 {
                     "name": "cardinality",
@@ -6401,7 +6416,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 259
+                    "startLine": 264
                 },
                 {
                     "name": "setCardinality",
@@ -6424,7 +6439,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 264
+                    "startLine": 269
                 },
                 {
                     "name": "declareClaim",
@@ -6439,7 +6454,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 274
+                    "startLine": 279
                 },
                 {
                     "name": "isClaim",
@@ -6454,7 +6469,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 279
+                    "startLine": 284
                 },
                 {
                     "name": "setDeclarationOrder",
@@ -6477,7 +6492,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 290
+                    "startLine": 295
                 },
                 {
                     "name": "declarationOrder",
@@ -6492,7 +6507,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 298
+                    "startLine": 303
                 },
                 {
                     "name": "matchedSequences",
@@ -6507,7 +6522,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 306
+                    "startLine": 311
                 },
                 {
                     "name": "requireOrder",
@@ -6522,7 +6537,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 315
+                    "startLine": 320
                 },
                 {
                     "name": "isOrdered",
@@ -6537,7 +6552,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 320
+                    "startLine": 325
                 },
                 {
                     "name": "matchCount",
@@ -6552,7 +6567,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 328
+                    "startLine": 333
                 },
                 {
                     "name": "matches",
@@ -6582,7 +6597,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 337
+                    "startLine": 342
                 },
                 {
                     "name": "matchesArguments",
@@ -6605,7 +6620,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 352
+                    "startLine": 357
                 },
                 {
                     "name": "specEquals",
@@ -6628,7 +6643,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 417
+                    "startLine": 422
                 },
                 {
                     "name": "recordMatch",
@@ -6651,7 +6666,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 452
+                    "startLine": 457
                 },
                 {
                     "name": "performAction",
@@ -6674,7 +6689,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 466
+                    "startLine": 471
                 },
                 {
                     "name": "describeAgainst",
@@ -6697,7 +6712,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 490
+                    "startLine": 495
                 },
                 {
                     "name": "describe",
@@ -6712,7 +6727,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 588
+                    "startLine": 593
                 }
             ],
             "constants": [],
@@ -6722,7 +6737,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Expectation\\ReturnContract",
             "kind": "class",
@@ -6812,7 +6827,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Expectation\\ReturnValue",
             "kind": "class",
@@ -6879,7 +6894,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Expectation\\ThrowComputed",
             "kind": "class",
@@ -6946,7 +6961,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Expectation\\ThrowError",
             "kind": "class",
@@ -7013,7 +7028,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\FailureKind",
             "kind": "enum",
@@ -7102,7 +7117,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\FailureReport",
             "kind": "class",
@@ -7368,7 +7383,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Invocation",
             "kind": "class",
@@ -7761,7 +7776,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\AllOf",
             "kind": "class",
@@ -7845,7 +7860,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\AnyArgument",
             "kind": "class",
@@ -7919,7 +7934,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\AnyOf",
             "kind": "class",
@@ -8003,7 +8018,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\AnyRest",
             "kind": "class",
@@ -8103,7 +8118,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\AnyTail",
             "kind": "class",
@@ -8203,7 +8218,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\ArgumentMatcher",
             "kind": "interface",
@@ -8295,7 +8310,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\ArrayContaining",
             "kind": "class",
@@ -8379,7 +8394,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\BooleanValue",
             "kind": "class",
@@ -8453,7 +8468,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\Bounds",
             "kind": "class",
@@ -8513,7 +8528,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\Capturing",
             "kind": "class",
@@ -8537,7 +8552,7 @@
             "constructorParams": [
                 {
                     "name": "captor",
-                    "type": "Rasuvaeff\\Understudy\\Captor",
+                    "type": "\\Rasuvaeff\\Understudy\\Captor<mixed>",
                     "description": "",
                     "default": null,
                     "promoted": true,
@@ -8579,7 +8594,7 @@
                     "attributes": [
                         "Override"
                     ],
-                    "startLine": 31
+                    "startLine": 32
                 },
                 {
                     "name": "describe",
@@ -8596,7 +8611,7 @@
                     "attributes": [
                         "Override"
                     ],
-                    "startLine": 37
+                    "startLine": 38
                 }
             ],
             "constants": [],
@@ -8606,7 +8621,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\CountBetween",
             "kind": "class",
@@ -8699,7 +8714,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\EmptyTail",
             "kind": "class",
@@ -8799,7 +8814,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\FloatInRange",
             "kind": "class",
@@ -8892,7 +8907,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\IdenticalTo",
             "kind": "class",
@@ -8976,7 +8991,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\InstanceOfType",
             "kind": "class",
@@ -9072,7 +9087,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\IntInRange",
             "kind": "class",
@@ -9165,7 +9180,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\Negated",
             "kind": "class",
@@ -9249,7 +9264,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\Operand",
             "kind": "class",
@@ -9332,7 +9347,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\PropertyEquals",
             "kind": "class",
@@ -9425,7 +9440,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\QueryEquals",
             "kind": "class",
@@ -9518,7 +9533,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\Satisfying",
             "kind": "class",
@@ -9611,7 +9626,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\StringMatching",
             "kind": "class",
@@ -9695,7 +9710,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\StructurallyEqual",
             "kind": "class",
@@ -9779,7 +9794,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\TailMatcher",
             "kind": "interface",
@@ -9839,7 +9854,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\Unspelled",
             "kind": "class",
@@ -9913,7 +9928,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Matcher\\UnspelledTail",
             "kind": "class",
@@ -10013,7 +10028,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Outcome",
             "kind": "class",
@@ -10185,8 +10200,8 @@
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\ArgReturnType",
             "kind": "class",
             "isApi": false,
@@ -10293,13 +10308,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/ArgReturnType.php#L40",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/ArgReturnType.php#L40",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\BuilderReturnType",
             "kind": "class",
             "isApi": false,
@@ -10389,13 +10404,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/BuilderReturnType.php#L23",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/BuilderReturnType.php#L23",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\CaptorReturnType",
             "kind": "class",
             "isApi": false,
@@ -10502,13 +10517,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/CaptorReturnType.php#L30",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/CaptorReturnType.php#L30",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Collector\\CaptureCallCollector",
             "kind": "class",
             "isApi": false,
@@ -10586,13 +10601,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Collector/CaptureCallCollector.php#L27",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Collector/CaptureCallCollector.php#L27",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Collector\\HoistedMatcherCollector",
             "kind": "class",
             "isApi": false,
@@ -10670,13 +10685,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Collector/HoistedMatcherCollector.php#L29",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Collector/HoistedMatcherCollector.php#L29",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Collector\\MatcherCallCollector",
             "kind": "class",
             "isApi": false,
@@ -10754,13 +10769,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Collector/MatcherCallCollector.php#L20",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Collector/MatcherCallCollector.php#L20",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Collector\\SpecificationRangeCollector",
             "kind": "class",
             "isApi": false,
@@ -10838,20 +10853,20 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Collector/SpecificationRangeCollector.php#L27",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Collector/SpecificationRangeCollector.php#L27",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\BuilderType",
             "kind": "class",
             "isApi": false,
             "isAbstract": false,
             "isThrowable": false,
             "summary": "The builder type a specification really produces.",
-            "description": "The core declares `when(): WhenBuilder<mixed>`, and it has no choice: the\nmethod being specified is only known from the closure that makes the call.\nWith `mixed` the template parameter buys nothing, so `returns('oops')` on a\n`: ?Book` method type-checks.\n\nFilling the parameter in is all this needs to do. `WhenBuilder<TReturn>`\nalready declares `returns(TReturn ...$values)` and\n`answers(callable(Invocation): TReturn)`, so once the parameter is real,\nPHPStan checks both on its own — there is no rule of ours to get wrong.",
+            "description": "The core declares `when(): WhenBuilder<mixed>` before 1.2 and takes the\nparameter from the closure's return type since; the method being specified\nis still only known from the call the closure makes. With `mixed` the template parameter buys nothing, so `returns('oops')` on a\n`: ?Book` method type-checks.\n\nFilling the parameter in is all this needs to do. `WhenBuilder<TReturn>`\nalready declares `returns(TReturn ...$values)` and\n`answers(callable(Invocation): TReturn)`, so once the parameter is real,\nPHPStan checks both on its own — there is no rule of ours to get wrong.",
             "deprecated": null,
             "see": [],
             "extensionTags": {
@@ -10905,13 +10920,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/BuilderType.php#L30",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/BuilderType.php#L30",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\Cardinality",
             "kind": "class",
             "isApi": false,
@@ -11011,13 +11026,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/Cardinality.php#L21",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/Cardinality.php#L21",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\ClosureShape",
             "kind": "class",
             "isApi": false,
@@ -11130,13 +11145,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/ClosureShape.php#L32",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/ClosureShape.php#L32",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\DoubleType",
             "kind": "class",
             "isApi": false,
@@ -11193,13 +11208,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/DoubleType.php#L34",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/DoubleType.php#L34",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\MatcherKind",
             "kind": "class",
             "isApi": false,
@@ -11297,13 +11312,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/MatcherKind.php#L30",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/MatcherKind.php#L30",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\MatcherName",
             "kind": "class",
             "isApi": false,
@@ -11350,13 +11365,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/MatcherName.php#L22",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/MatcherName.php#L22",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\ResolvedName",
             "kind": "class",
             "isApi": false,
@@ -11403,13 +11418,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/ResolvedName.php#L20",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/ResolvedName.php#L20",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\RestTail",
             "kind": "class",
             "isApi": false,
@@ -11514,13 +11529,13 @@
                 }
             ],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/RestTail.php#L34",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/RestTail.php#L34",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\SpecificationCheck",
             "kind": "class",
             "isApi": false,
@@ -11643,13 +11658,13 @@
                 }
             ],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/SpecificationCheck.php#L41",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/SpecificationCheck.php#L41",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\SpecificationExpr",
             "kind": "class",
             "isApi": false,
@@ -11696,13 +11711,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/SpecificationExpr.php#L22",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/SpecificationExpr.php#L22",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\SpecifiedCall",
             "kind": "class",
             "isApi": false,
@@ -11829,13 +11844,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/SpecifiedCall.php#L28",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/SpecifiedCall.php#L28",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\VerbNames",
             "kind": "class",
             "isApi": false,
@@ -11942,13 +11957,13 @@
                 }
             ],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/VerbNames.php#L16",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/VerbNames.php#L16",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Internal\\WireShape",
             "kind": "class",
             "isApi": false,
@@ -12012,13 +12027,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Internal/WireShape.php#L39",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Internal/WireShape.php#L39",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\RestArity",
             "kind": "class",
             "isApi": false,
@@ -12083,13 +12098,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/RestArity.php#L41",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/RestArity.php#L41",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Rule\\FluentCardinalityRule",
             "kind": "class",
             "isApi": false,
@@ -12167,13 +12182,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Rule/FluentCardinalityRule.php#L28",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Rule/FluentCardinalityRule.php#L28",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Rule\\MatcherLeakRule",
             "kind": "class",
             "isApi": false,
@@ -12258,13 +12273,13 @@
                 }
             ],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Rule/MatcherLeakRule.php#L36",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Rule/MatcherLeakRule.php#L36",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Rule\\RestSuggestionRule",
             "kind": "class",
             "isApi": false,
@@ -12342,13 +12357,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Rule/RestSuggestionRule.php#L28",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Rule/RestSuggestionRule.php#L28",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Rule\\SpecificationCallRule",
             "kind": "class",
             "isApi": false,
@@ -12436,13 +12451,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Rule/SpecificationCallRule.php#L22",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Rule/SpecificationCallRule.php#L22",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Rule\\SpecificationStaticCallRule",
             "kind": "class",
             "isApi": false,
@@ -12530,20 +12545,20 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Rule/SpecificationStaticCallRule.php#L24",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Rule/SpecificationStaticCallRule.php#L24",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\Rule\\VoidReturnsRule",
             "kind": "class",
             "isApi": false,
             "isAbstract": false,
             "isThrowable": false,
             "summary": "`returns()` on a method that returns nothing.",
-            "description": "The builder's generic parameter cannot carry this: `WhenBuilder<void>` is\nnot a claim anybody can satisfy, so the type is left alone (see\n`Internal\\BuilderType`) and the complaint is made here, where it can say\nwhat to do instead.\n\nA specification of a void method is perfectly normal — it is `returns()`\nbeside one that is not, because nothing observes the value.",
+            "description": "The builder's generic parameter cannot carry this: `WhenBuilder<void>` is\nnot a claim anybody can satisfy, so the type is left alone (see\n`Internal\\BuilderType`) and the complaint is made here, where it can say\nwhat to do instead.\n\nA specification of a void method is perfectly normal, and so is `returns(null)`\non it. Any other value is refused by the core at run time, because nothing\ncould observe it.",
             "deprecated": null,
             "see": [],
             "extensionTags": {
@@ -12577,7 +12592,7 @@
                     "attributes": [
                         "Override"
                     ],
-                    "startLine": 40
+                    "startLine": 41
                 },
                 {
                     "name": "processNode",
@@ -12609,7 +12624,7 @@
                     "attributes": [
                         "Override"
                     ],
-                    "startLine": 46
+                    "startLine": 47
                 }
             ],
             "constants": [
@@ -12621,13 +12636,13 @@
                 }
             ],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/Rule/VoidReturnsRule.php#L35",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/Rule/VoidReturnsRule.php#L36",
             "implementedBy": []
         },
         {
             "root": "phpstan",
-            "rootVersion": "v1.2.1",
-            "rootReference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
+            "rootVersion": "v1.2.2",
+            "rootReference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
             "class": "Rasuvaeff\\Understudy\\PhpStan\\StaticBuilderReturnType",
             "kind": "class",
             "isApi": false,
@@ -12753,13 +12768,13 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/src/PhpStan/StaticBuilderReturnType.php#L31",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/src/PhpStan/StaticBuilderReturnType.php#L31",
             "implementedBy": []
         },
         {
             "root": "phpunit",
-            "rootVersion": "v1.1.1",
-            "rootReference": "e97f168a2bf660f04e47c49abca71c91ddf0961a",
+            "rootVersion": "v1.1.2",
+            "rootReference": "0f8e8c9ef2fefd8205539eaf8fe47a5635ad0b1b",
             "class": "Rasuvaeff\\Understudy\\PhpUnit\\UnderstudyPHPUnitIntegration",
             "kind": "trait",
             "isApi": true,
@@ -12782,13 +12797,13 @@
             "publicMethods": [],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpunit/blob/e97f168a2bf660f04e47c49abca71c91ddf0961a/src/PhpUnit/UnderstudyPHPUnitIntegration.php#L86",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpunit/blob/0f8e8c9ef2fefd8205539eaf8fe47a5635ad0b1b/src/PhpUnit/UnderstudyPHPUnitIntegration.php#L86",
             "implementedBy": []
         },
         {
             "root": "phpunit",
-            "rootVersion": "v1.1.1",
-            "rootReference": "e97f168a2bf660f04e47c49abca71c91ddf0961a",
+            "rootVersion": "v1.1.2",
+            "rootReference": "0f8e8c9ef2fefd8205539eaf8fe47a5635ad0b1b",
             "class": "Rasuvaeff\\Understudy\\PhpUnit\\UnverifiedRun",
             "kind": "class",
             "isApi": false,
@@ -12849,7 +12864,7 @@
             ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpunit/blob/e97f168a2bf660f04e47c49abca71c91ddf0961a/src/PhpUnit/UnverifiedRun.php#L21",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy-phpunit/blob/0f8e8c9ef2fefd8205539eaf8fe47a5635ad0b1b/src/PhpUnit/UnverifiedRun.php#L21",
             "implementedBy": []
         },
         {
@@ -14258,7 +14273,7 @@
                     ],
                     "returnType": "?bool",
                     "summary": "Called before an expression is checked",
-                    "description": "",
+                    "description": "Return `false` to skip the expression. The code after it may be skipped too, up to the end of the function.",
                     "throws": [],
                     "throwsInBody": false,
                     "inheritedFrom": "Psalm\\Plugin\\EventHandler\\BeforeExpressionAnalysisInterface",
@@ -14411,7 +14426,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\Absent",
             "kind": "enum",
@@ -14454,7 +14469,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\ArmedSequence",
             "kind": "class",
@@ -14660,7 +14675,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\ContextStack",
             "kind": "class",
@@ -14780,7 +14795,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\DoubleState",
             "kind": "class",
@@ -14843,7 +14858,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 88
+                    "startLine": 91
                 },
                 {
                     "name": "makeLean",
@@ -14858,7 +14873,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 99
+                    "startLine": 102
                 },
                 {
                     "name": "isLean",
@@ -14873,7 +14888,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 104
+                    "startLine": 107
                 },
                 {
                     "name": "setMode",
@@ -14896,7 +14911,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 109
+                    "startLine": 112
                 },
                 {
                     "name": "forwardsInline",
@@ -14911,7 +14926,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 127
+                    "startLine": 130
                 },
                 {
                     "name": "inlineParent",
@@ -14926,7 +14941,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 138
+                    "startLine": 141
                 },
                 {
                     "name": "forwardInline",
@@ -14949,7 +14964,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 148
+                    "startLine": 151
                 },
                 {
                     "name": "label",
@@ -14964,7 +14979,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 156
+                    "startLine": 159
                 },
                 {
                     "name": "setDefaultLabel",
@@ -14987,7 +15002,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 168
+                    "startLine": 171
                 },
                 {
                     "name": "forwardingTarget",
@@ -15002,7 +15017,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 179
+                    "startLine": 182
                 },
                 {
                     "name": "setForwardingTarget",
@@ -15025,7 +15040,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 184
+                    "startLine": 187
                 },
                 {
                     "name": "setLabel",
@@ -15048,7 +15063,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 192
+                    "startLine": 195
                 },
                 {
                     "name": "writeProperty",
@@ -15078,7 +15093,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 200
+                    "startLine": 203
                 },
                 {
                     "name": "hasPropertyValue",
@@ -15101,7 +15116,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 208
+                    "startLine": 211
                 },
                 {
                     "name": "propertyValue",
@@ -15124,7 +15139,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 216
+                    "startLine": 219
                 },
                 {
                     "name": "referenceSlot",
@@ -15161,7 +15176,37 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 230
+                    "startLine": 233
+                },
+                {
+                    "name": "forwardReferenceSlot",
+                    "static": false,
+                    "params": [
+                        {
+                            "name": "method",
+                            "type": "non-empty-string",
+                            "description": "",
+                            "default": null,
+                            "variadic": false
+                        },
+                        {
+                            "name": "slot",
+                            "type": "Rasuvaeff\\Understudy\\Runtime\\ReferenceSlot",
+                            "description": "",
+                            "default": null,
+                            "variadic": false
+                        }
+                    ],
+                    "returnType": "void",
+                    "summary": "Makes the reference a forwarded call returned the one the generated\nmethod hands out, so that a write reaches the real object.",
+                    "description": "Replaced on every forwarded call, unlike a seeded slot: the reference may\ndepend on the arguments, as in `&row(int $id)`.",
+                    "throws": [],
+                    "throwsInBody": false,
+                    "inheritedFrom": null,
+                    "see": [],
+                    "deprecated": null,
+                    "attributes": [],
+                    "startLine": 260
                 },
                 {
                     "name": "hasActionFor",
@@ -15191,7 +15236,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 252
+                    "startLine": 277
                 },
                 {
                     "name": "addExpectation",
@@ -15214,7 +15259,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 274
+                    "startLine": 299
                 },
                 {
                     "name": "expectations",
@@ -15229,7 +15274,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 347
+                    "startLine": 382
                 },
                 {
                     "name": "expectationsFor",
@@ -15259,7 +15304,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 375
+                    "startLine": 410
                 },
                 {
                     "name": "declaredExpectations",
@@ -15274,7 +15319,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 431
+                    "startLine": 466
                 },
                 {
                     "name": "settle",
@@ -15289,7 +15334,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 441
+                    "startLine": 476
                 },
                 {
                     "name": "record",
@@ -15312,7 +15357,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 471
+                    "startLine": 506
                 },
                 {
                     "name": "callLog",
@@ -15327,7 +15372,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 479
+                    "startLine": 514
                 }
             ],
             "constants": [],
@@ -15337,7 +15382,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\Forwarder",
             "kind": "class",
@@ -15495,7 +15540,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 185
+                    "startLine": 194
                 },
                 {
                     "name": "copyState",
@@ -15525,7 +15570,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 260
+                    "startLine": 287
                 }
             ],
             "constants": [],
@@ -15535,7 +15580,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\InvocationSignal",
             "kind": "class",
@@ -15577,7 +15622,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\Mode",
             "kind": "enum",
@@ -15640,7 +15685,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\Ownership",
             "kind": "class",
@@ -15890,7 +15935,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\ReferenceSlot",
             "kind": "class",
@@ -15898,7 +15943,7 @@
             "isAbstract": false,
             "isThrowable": false,
             "summary": "The storage a by-reference return points into.",
-            "description": "A method declared `&method()` promises the caller a reference to something\nthat outlives the call, so it cannot point at a local — the next call would\nreplace it and nothing written through it would survive. It points here\ninstead: one holder per double per method, owned by the double's state.\n\nA plain object with a public property, rather than a reference handed back\nthrough the runtime, because the only code that takes the reference is the\ngenerated method — which keeps every `&` out of the analysed source.",
+            "description": "A method declared `&method()` promises the caller a reference to something\nthat outlives the call, so it cannot point at a local — the next call would\nreplace it and nothing written through it would survive. It points here\ninstead: one holder per double per method, owned by the double's state.\n\nUnder forwarding it holds the reference the real method returned instead, so\na write through it reaches the real object.\n\nA plain object with a public property, rather than a reference handed back\nthrough the runtime: the generated method and \\Rasuvaeff\\Understudy\\Runtime\\bind() are the only code\nthat takes a reference.",
             "deprecated": null,
             "see": [],
             "extensionTags": {
@@ -15918,15 +15963,46 @@
                     "summary": ""
                 }
             ],
-            "publicMethods": [],
+            "publicMethods": [
+                {
+                    "name": "bind",
+                    "static": true,
+                    "params": [
+                        {
+                            "name": "method",
+                            "type": "Closure",
+                            "description": "",
+                            "default": null,
+                            "variadic": false
+                        },
+                        {
+                            "name": "args",
+                            "type": "list",
+                            "description": "",
+                            "default": null,
+                            "variadic": false
+                        }
+                    ],
+                    "returnType": "Rasuvaeff\\Understudy\\Runtime\\ReferenceSlot",
+                    "summary": "Calls a by-reference method and keeps the reference it returned.",
+                    "description": "",
+                    "throws": [],
+                    "throwsInBody": false,
+                    "inheritedFrom": null,
+                    "see": [],
+                    "deprecated": null,
+                    "attributes": [],
+                    "startLine": 33
+                }
+            ],
             "constants": [],
             "enumCases": [],
-            "sourceUrl": "https://github.com/rasuvaeff/understudy/blob/master/src/Runtime/ReferenceSlot.php#L21",
+            "sourceUrl": "https://github.com/rasuvaeff/understudy/blob/master/src/Runtime/ReferenceSlot.php#L24",
             "implementedBy": []
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\Runtime",
             "kind": "class",
@@ -16293,7 +16369,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\RuntimeContext",
             "kind": "class",
@@ -16593,7 +16669,7 @@
                     "params": [
                         {
                             "name": "captor",
-                            "type": "Rasuvaeff\\Understudy\\Captor",
+                            "type": "\\Rasuvaeff\\Understudy\\Captor<mixed>",
                             "description": "",
                             "default": null,
                             "variadic": false
@@ -16608,7 +16684,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 192
+                    "startLine": 193
                 },
                 {
                     "name": "captors",
@@ -16623,7 +16699,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 208
+                    "startLine": 209
                 },
                 {
                     "name": "nextSequence",
@@ -16638,7 +16714,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 226
+                    "startLine": 227
                 },
                 {
                     "name": "nextDeclaration",
@@ -16653,7 +16729,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 238
+                    "startLine": 239
                 },
                 {
                     "name": "globalLog",
@@ -16668,7 +16744,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 250
+                    "startLine": 251
                 }
             ],
             "constants": [],
@@ -16678,7 +16754,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\SequenceVerdict",
             "kind": "enum",
@@ -16751,7 +16827,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Runtime\\SpecificationCall",
             "kind": "class",
@@ -16824,7 +16900,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\StrictStubs",
             "kind": "class",
@@ -17035,7 +17111,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Understudy",
             "kind": "class",
@@ -17744,7 +17820,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\VerificationFailure",
             "kind": "class",
@@ -17851,7 +17927,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Verifier",
             "kind": "class",
@@ -17931,7 +18007,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 133
+                    "startLine": 134
                 },
                 {
                     "name": "orderingFailure",
@@ -17954,7 +18030,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 170
+                    "startLine": 171
                 },
                 {
                     "name": "checkExpectation",
@@ -17991,7 +18067,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 240
+                    "startLine": 241
                 },
                 {
                     "name": "unmetFailure",
@@ -18049,7 +18125,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 292
+                    "startLine": 293
                 },
                 {
                     "name": "unaccountedFailure",
@@ -18072,7 +18148,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 329
+                    "startLine": 330
                 },
                 {
                     "name": "matching",
@@ -18102,7 +18178,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 359
+                    "startLine": 360
                 },
                 {
                     "name": "firstSequenceMismatch",
@@ -18132,7 +18208,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 371
+                    "startLine": 372
                 },
                 {
                     "name": "describeOutcome",
@@ -18155,7 +18231,7 @@
                     "see": [],
                     "deprecated": null,
                     "attributes": [],
-                    "startLine": 438
+                    "startLine": 439
                 }
             ],
             "constants": [],
@@ -18165,7 +18241,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\WhenBuilder",
             "kind": "class",
@@ -18381,7 +18457,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "class": "Rasuvaeff\\Understudy\\Wiring\\Wire",
             "kind": "class",
@@ -18446,7 +18522,7 @@
     "functions": [
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "kind": "function",
             "function": "Rasuvaeff\\Understudy\\expect",
@@ -18470,7 +18546,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "kind": "function",
             "function": "Rasuvaeff\\Understudy\\expectSequence",
@@ -18494,7 +18570,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "kind": "function",
             "function": "Rasuvaeff\\Understudy\\verify",
@@ -18553,7 +18629,7 @@
         },
         {
             "root": "core",
-            "rootVersion": "v1.2.2",
+            "rootVersion": "v1.2.4",
             "rootReference": null,
             "kind": "function",
             "function": "Rasuvaeff\\Understudy\\when",

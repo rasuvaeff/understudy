@@ -82,7 +82,7 @@ tables and the environment in [perf/README.md](perf/README.md).
 | mock: build, expect, call, verify | 16.0µs | −16% | +89% | **−41%**² |
 | marginal cost of one call to a stub | 1.02µs | 1.62µs | 1.50µs | **0.70µs**¹ |
 | added to process start (cold) | **1.00×** | 0.96× | 2.69× | 2.91³ |
-| retained per live double | **571–586 B** | 513 B | ~8.5 KB | ~1.25 KB |
+| retained per live double | **635–650 B** | 513 B | ~8.5 KB | ~1.25 KB |
 
 ¹ `createStub()` ² `createMock()` ³ a ratio rather than milliseconds: cold start
 moves far more between runs than its ratios do.
