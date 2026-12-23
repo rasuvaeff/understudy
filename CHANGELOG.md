@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.4 — 2026-12-23
 
 - **Fixed:** Psalm 7.24 resolves literal member names in `$property->{$name}()`
   calls and flags the 8.4-only `ReflectionProperty` members (`isAbstract`,
