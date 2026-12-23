@@ -286,6 +286,8 @@ final class TypeDefaultResolver
     /**
      * `[]` would violate a declared `: Generator`, so the empty case has to be
      * an actual generator.
+     *
+     * @return \Generator<never, never, mixed, void>
      */
     private static function emptyGenerator(): \Generator
     {

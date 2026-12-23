@@ -212,7 +212,7 @@ final class Expectation
      *
      * @param list<mixed> $args
      *
-     * @return list<Captor>
+     * @return list<Captor<*>>
      */
     public function captureFrom(array $args): array
     {

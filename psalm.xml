@@ -10,4 +10,8 @@
             <directory name="vendor"/>
         </ignoreFiles>
     </projectFiles>
+    <!-- Two matchers built alike are one specification: Expectation::specEquals() -->
+    <classesComparedByValue>
+        <class name="Rasuvaeff\Understudy\Matcher\ArgumentMatcher"/>
+    </classesComparedByValue>
 </psalm>

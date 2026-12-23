@@ -247,6 +247,8 @@ seconds instead of the full run's minute — and the full run stays the gate.
   `DoubleState::$forwardedSlots` marks it, so a configured answer replaces the
   slot instead of writing into the real object.
   Zero `@psalm-suppress`, zero baseline, zero `issueHandlers` — keep it that way.
+  `<classesComparedByValue>` in `psalm.xml` is a declaration, not a suppression:
+  `specEquals()` compares two matchers by value on purpose. It needs Psalm 7.48.
 - **`DoubleState::hasActionFor()` must walk expectations exactly as the
   dispatcher does.** Same accessor, same order, stop at the first match and
   answer with *its* `hasAction()`. Asking "does some matching expectation have

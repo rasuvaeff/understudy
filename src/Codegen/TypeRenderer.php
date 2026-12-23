@@ -28,6 +28,8 @@ final class TypeRenderer
      * The contract's own parameter type, with `?T` expanded to `T|null` and
      * intersections parenthesised so a matcher branch can be appended in DNF.
      *
+     * @param \ReflectionClass<object>|null $declaringClass
+     *
      * @return string empty when the contract declares no type, since there is
      *                then nothing to union a matcher onto
      */
@@ -79,6 +81,8 @@ final class TypeRenderer
     }
 
     /**
+     * @param \ReflectionClass<object>|null $declaringClass
+     *
      * @return non-empty-string
      */
     public static function returnType(?\ReflectionType $type, ?\ReflectionClass $declaringClass = null): string
@@ -106,6 +110,7 @@ final class TypeRenderer
      * `ReflectionType` of one's own to hand back instead.
      *
      * @param non-empty-string $rendered
+     * @param \ReflectionClass<object>|null $declaringClass
      *
      * @return non-empty-string
      */
@@ -150,6 +155,7 @@ final class TypeRenderer
      * using the trait, which is what `self` means there.
      *
      * @param non-empty-string $rendered
+     * @param \ReflectionClass<object>|null $declaringClass
      *
      * @return non-empty-string
      */
