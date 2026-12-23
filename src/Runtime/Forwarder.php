@@ -145,8 +145,17 @@ final class Forwarder
         self::$inlineFrames[] = $double;
 
         try {
-            /** @var mixed $value */
-            $value = $real->invokeArgs($double, $args);
+            if ($real->returnsReference()) {
+                // invokeArgs() answers with a copy; the closure of the same
+                // reflection enters the same body and keeps the reference.
+                $slot = ReferenceSlot::bind($real->getClosure($double), $args);
+                $state->forwardReferenceSlot($method, $slot);
+                /** @var mixed $value */
+                $value = $slot->value;
+            } else {
+                /** @var mixed $value */
+                $value = $real->invokeArgs($double, $args);
+            }
         } finally {
             array_pop(self::$inlineFrames);
         }
@@ -199,6 +208,24 @@ final class Forwarder
         // tells static analysis nothing about what comes back.
         $call = [$target, $method];
         \assert(\is_callable($call));
+
+        if ($state->blueprint->method($method)?->returnsReference === true) {
+            $slot = ReferenceSlot::bind($call(...), $args);
+            /** @var mixed $value */
+            $value = self::adoptForwardedResult($state, $double, $target, $method, $slot->value);
+
+            if ($value !== $slot->value) {
+                // The real object returned itself, and the caller gets the
+                // double: a holder of its own, or this would write the double
+                // into the real object's storage.
+                $slot = new ReferenceSlot();
+                $slot->value = $value;
+            }
+
+            $state->forwardReferenceSlot($method, $slot);
+
+            return $value;
+        }
 
         /** @var mixed $value */
         $value = $call(...$args);

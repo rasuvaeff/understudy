@@ -176,6 +176,11 @@ final class Expectation
         $this->guardDescription = $description;
     }
 
+    public function isGuarded(): bool
+    {
+        return $this->guard instanceof \Closure;
+    }
+
     /**
      * Whether a call the positions already accepted passes the `where()`
      * guard, when there is one.
@@ -207,7 +212,7 @@ final class Expectation
      *
      * @param list<mixed> $args
      *
-     * @return list<Captor>
+     * @return list<Captor<*>>
      */
     public function captureFrom(array $args): array
     {

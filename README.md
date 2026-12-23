@@ -82,7 +82,7 @@ tables and the environment in [perf/README.md](perf/README.md).
 | mock: build, expect, call, verify | 16.0µs | −16% | +89% | **−41%**² |
 | marginal cost of one call to a stub | 1.02µs | 1.62µs | 1.50µs | **0.70µs**¹ |
 | added to process start (cold) | **1.00×** | 0.96× | 2.69× | 2.91³ |
-| retained per live double | **571–586 B** | 513 B | ~8.5 KB | ~1.25 KB |
+| retained per live double | **635–650 B** | 513 B | ~8.5 KB | ~1.25 KB |
 
 ¹ `createStub()` ² `createMock()` ³ a ratio rather than milliseconds: cold start
 moves far more between runs than its ratios do.
@@ -532,6 +532,11 @@ and declare a repeated count once, with `times()`. Overlap is not equality:
 a broad fallback stub under a narrower expectation is still the documented
 layering.
 
+Two expectations told apart only by `where()` do stack, and each counts the
+calls its own guard accepts. The one declared first has to carry the guard; the
+newest is asked first, so an unguarded one declared later takes every call and
+the earlier is reported as unmet.
+
 Pest has a global `expect()` of its own — import this one as `expect as
 expectCall`, or call `Understudy::expect()`.
 
@@ -942,6 +947,9 @@ Eight things are worth knowing before relying on it:
 - **A by-reference argument is the caller's variable.** A forwarded method
   writes to it, and the call log keeps both readings — what was passed and what
   it became — so a verification still sees the value the caller handed over.
+- **A by-reference return is the real method's reference.** Writing through what
+  a forwarded `&items()` returned changes the real object's state. A configured
+  answer gets storage of its own and leaves that state alone.
 - **A fluent method comes back as the double.** When the real code returns
   `$this`, that already *is* the double — the parent body ran on it — so a
   chain stays doubled by itself. A `clone $this` works too: the copy is
@@ -1074,7 +1082,9 @@ Understudy::expect(fn () => $books->find(7));
 ## Security
 
 Understudy generates a class per set of contracts and evaluates it once per
-process. It never loads code from user input, never touches the filesystem, and
+process. It never loads code from user input and writes no files. It reads the
+filesystem only when a test opts into `bypassFinals()`, which replaces the
+`file://` wrapper and rewrites class sources in memory as PHP loads them. It
 holds all state in `WeakMap`s keyed by the double object — never by
 `spl_object_id()`, which PHP reuses after collection.
 
@@ -1142,7 +1152,7 @@ make build          # validate, normalize, require-checker, cs, psalm, unit, int
 make cs-fix
 make psalm
 make test
-make mutation       # infection, release gate at 92% MSI for the 0.x line
+make mutation       # infection, release gate at 92% MSI
 make release-check
 
 make perf-install   # once: the comparative benchmark harness in perf/
@@ -1151,10 +1161,8 @@ make perf-cold      # cold start, one process per double
 make perf-memory    # bytes retained per live double
 ```
 
-The `0.x` release policy keeps Infection's Covered Code gate at 92% MSI. A
-single local run above that value does not change the gate because mutant
-counts vary across environments. Before `1.0`, the threshold will be
-reconsidered only after a reproducible CI-like matrix shows stable headroom.
+Infection's Covered Code gate stands at 92% MSI. A single local run above that
+value does not change the gate because mutant counts vary across environments.
 
 Or through Docker directly:
 

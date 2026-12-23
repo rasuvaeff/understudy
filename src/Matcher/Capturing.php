@@ -20,6 +20,7 @@ use Rasuvaeff\Understudy\Captor;
 final readonly class Capturing implements ArgumentMatcher
 {
     /**
+     * @param Captor<*> $captor
      * @param class-string|null $class
      */
     public function __construct(

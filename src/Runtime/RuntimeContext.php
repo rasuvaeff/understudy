@@ -185,14 +185,15 @@ final class RuntimeContext
      * values to the test's lifetime. Lazy: most contexts never capture, and
      * teardown walks this after every test.
      *
-     * @var \SplObjectStorage<Captor, null>|null
+     * @var \SplObjectStorage<Captor<*>, null>|null
      */
     private ?\SplObjectStorage $captors = null;
 
+    /** @param Captor<*> $captor */
     public function rememberCaptor(Captor $captor): void
     {
         if (!$this->captors instanceof \SplObjectStorage) {
-            /** @var \SplObjectStorage<Captor, null> $captors */
+            /** @var \SplObjectStorage<Captor<*>, null> $captors */
             $captors = new \SplObjectStorage();
             $this->captors = $captors;
         }
@@ -203,7 +204,7 @@ final class RuntimeContext
     }
 
     /**
-     * @return list<Captor>
+     * @return list<Captor<*>>
      */
     public function captors(): array
     {

@@ -16,12 +16,16 @@ use Rasuvaeff\Understudy\Runtime\ContextStack;
 use Rasuvaeff\Understudy\Runtime\DoubleState;
 use Rasuvaeff\Understudy\Runtime\Forwarder;
 use Rasuvaeff\Understudy\Runtime\Ownership;
+use Rasuvaeff\Understudy\Runtime\ReferenceSlot;
 use Rasuvaeff\Understudy\Runtime\Runtime;
 use Rasuvaeff\Understudy\Tests\Fixture\Ref\RealRegistry;
+use Rasuvaeff\Understudy\Tests\Fixture\Ref\RealSelfHolder;
 use Rasuvaeff\Understudy\Tests\Fixture\Ref\Registry;
+use Rasuvaeff\Understudy\Tests\Fixture\Ref\SelfHolder;
 use Rasuvaeff\Understudy\Understudy;
 use Testo\Assert;
 use Testo\Codecov\Covers;
+use Testo\Data\DataProvider;
 use Testo\Lifecycle\AfterTest;
 use Testo\Test;
 
@@ -36,6 +40,7 @@ use function Rasuvaeff\Understudy\when;
 #[Covers(Ownership::class)]
 #[Covers(ContextStack::class)]
 #[Covers(DoubleState::class)]
+#[Covers(ReferenceSlot::class)]
 #[Covers(TargetUnifier::class)]
 #[Covers(ParameterUnifier::class)]
 #[Covers(ReturnTypeUnifier::class)]
@@ -196,6 +201,90 @@ final class ByReferenceTest
         $registry->values();
 
         Assert::same(count(Understudy::calls(static fn(): array => $registry->values())), 2);
+    }
+
+    // --- Returning by reference under forwarding ------------------------------
+
+    /** Inline: the double of a class runs the real body on itself. */
+    public function aWriteThroughAForwardedReferenceReachesTheInlineState(): void
+    {
+        $registry = Understudy::for(RealRegistry::class);
+        Understudy::forwarding($registry, new RealRegistry());
+
+        $values = &$registry->values();
+        $values['added'] = 1;
+
+        Assert::same($registry->count(), 2);
+        Assert::same($registry->values(), ['seeded' => true, 'added' => 1]);
+    }
+
+    /** Proxy: the double of an interface delegates to the real instance. */
+    public function aWriteThroughAForwardedReferenceReachesTheRealInstance(): void
+    {
+        $real = new RealRegistry();
+        $registry = Understudy::for(Registry::class);
+        Understudy::forwarding($registry, $real);
+
+        $values = &$registry->values();
+        $values['added'] = 1;
+
+        Assert::same($real->values(), ['seeded' => true, 'added' => 1]);
+    }
+
+    #[DataProvider('forwardedRegistryProvider')]
+    public function aForwardedReferenceFollowsTheArgumentsOfEachCall(string $contract): void
+    {
+        $registry = Understudy::for($contract);
+        Understudy::forwarding($registry, new RealRegistry());
+
+        $first = &$registry->row(1);
+        $first['id'] = 'first';
+        $second = &$registry->row(2);
+        $second['id'] = 'second';
+
+        Assert::same($registry->row(1), ['id' => 'first']);
+        Assert::same($registry->row(2), ['id' => 'second']);
+    }
+
+    /**
+     * A configured answer replaces the slot, and under forwarding the slot is
+     * the real object's own storage.
+     */
+    #[DataProvider('forwardedRegistryProvider')]
+    public function aConfiguredAnswerDoesNotOverwriteTheRealState(string $contract): void
+    {
+        $registry = Understudy::for($contract);
+        Understudy::forwarding($registry, new RealRegistry());
+
+        $registry->values();
+        when(static fn(): array => $registry->values())->returns(['stub' => true]);
+
+        Assert::same($registry->values(), ['stub' => true]);
+        Assert::same($registry->values(), ['stub' => true]);
+        Assert::same($registry->count(), 1);
+
+        // the stubbed slot is the double's own again, and a new answer still replaces it
+        when(static fn(): array => $registry->values())->returns([]);
+        Assert::same($registry->values(), []);
+        Assert::same($registry->count(), 1);
+    }
+
+    public static function forwardedRegistryProvider(): iterable
+    {
+        yield 'proxy' => [Registry::class];
+        yield 'inline' => [RealRegistry::class];
+    }
+
+    public function aForwardedReferenceToTheRealObjectItselfComesBackAsTheDouble(): void
+    {
+        $real = new RealSelfHolder();
+        $holder = Understudy::for(SelfHolder::class);
+        Understudy::forwarding($holder, $real);
+
+        Assert::same($holder->self(), $holder);
+        Assert::same($holder->self(), $holder);
+        Assert::same($real->held, $real);
+        Assert::same($real->calls, 2);
     }
 
     // --- Passing by reference -------------------------------------------------

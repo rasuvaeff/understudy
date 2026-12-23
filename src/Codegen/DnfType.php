@@ -57,6 +57,8 @@ final readonly class DnfType
 
     /**
      * Reads a declared type from Reflection. An absent type is `mixed`.
+     *
+     * @param \ReflectionClass<object>|null $declaringClass
      */
     public static function fromReflection(?\ReflectionType $type, ?\ReflectionClass $declaringClass = null): self
     {
@@ -338,6 +340,8 @@ final readonly class DnfType
     }
 
     /**
+     * @param \ReflectionClass<object>|null $declaringClass
+     *
      * @return non-empty-list<non-empty-list<non-empty-string>>
      */
     private static function reflectedBranches(?\ReflectionType $type, ?\ReflectionClass $declaringClass): array
@@ -378,6 +382,8 @@ final readonly class DnfType
     }
 
     /**
+     * @param \ReflectionClass<object>|null $declaringClass
+     *
      * @return non-empty-string
      */
     private static function reflectedAtom(\ReflectionNamedType $type, ?\ReflectionClass $declaringClass): string

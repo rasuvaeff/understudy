@@ -1,8 +1,8 @@
 {
     "phpstan": {
-        "version": "v1.2.1",
-        "reference": "f46d2d0a3b9a086f6038e6afa38eb2969f5aad12",
-        "repoBlob": "https://github.com/rasuvaeff/understudy-phpstan/blob/f46d2d0a3b9a086f6038e6afa38eb2969f5aad12/",
+        "version": "v1.2.2",
+        "reference": "b700fb3cdcf8c6fbd7f698c265367e866c444079",
+        "repoBlob": "https://github.com/rasuvaeff/understudy-phpstan/blob/b700fb3cdcf8c6fbd7f698c265367e866c444079/",
         "registeredRules": [
             "Rasuvaeff\\Understudy\\PhpStan\\Rule\\SpecificationCallRule",
             "Rasuvaeff\\Understudy\\PhpStan\\Rule\\SpecificationStaticCallRule",

@@ -1,6 +1,6 @@
 ---
 title: Security
-description: "What understudy does with the code it doubles: generates a class, evaluates it once, and touches nothing else."
+description: "What understudy does with the code it doubles: generates a class, and evaluates it once; what it reads, and what it prints."
 ---
 
 # Security
@@ -11,7 +11,8 @@ process.
 | | |
 |---|---|
 | Loads code from user input | never |
-| Touches the filesystem | never |
+| Writes files | never |
+| Reads files | only under `bypassFinals()`, which replaces the `file://` wrapper and rewrites class sources in memory |
 | Holds state | in `WeakMap`s keyed by the double object |
 
 The `WeakMap` keying is not an implementation detail worth skipping: state is

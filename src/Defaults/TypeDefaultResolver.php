@@ -143,6 +143,12 @@ final class TypeDefaultResolver
         }
 
         if (str_contains($type, '&')) {
+            if ($nested) {
+                // The same depth limit as in doubleOrFail(): an intersection is
+                // one more collaborator nobody asked for.
+                throw NoDefaultValue::forReturnType($label, $method, $type);
+            }
+
             $contracts = array_values(array_filter(
                 array_map(
                     static fn(string $contract): string => ltrim(trim($contract), '\\'),
@@ -280,6 +286,8 @@ final class TypeDefaultResolver
     /**
      * `[]` would violate a declared `: Generator`, so the empty case has to be
      * an actual generator.
+     *
+     * @return \Generator<never, never, mixed, void>
      */
     private static function emptyGenerator(): \Generator
     {

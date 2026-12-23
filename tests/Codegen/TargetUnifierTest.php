@@ -595,14 +595,12 @@ final class TargetUnifierTest
 
     public function objectIsSatisfiedByASelfReturn(): void
     {
-        // Either rendering satisfies both contracts, and which one Reflection
-        // reports is a PHP-version difference: 8.3/8.4 keep `self`, 8.5
-        // resolves it to the declaring interface.
-        Assert::true(in_array(
+        // Reflection keeps the keyword on 8.3/8.4 and resolves it on 8.5; the
+        // rendered type is the declaring interface on all of them.
+        Assert::same(
             $this->unify(WideReturn::class, SelfValue::class)['value']->returnType,
-            ['self', '\\' . SelfValue::class],
-            strict: true,
-        ));
+            '\\' . SelfValue::class,
+        );
     }
 
     public function objectIsSatisfiedByAStaticReturn(): void

@@ -13,6 +13,7 @@ use Rasuvaeff\Understudy\Tests\Fixture\Cls\SealedLedger;
 use Rasuvaeff\Understudy\Tests\Fixture\Def\Audited;
 use Rasuvaeff\Understudy\Tests\Fixture\Def\Timestamped;
 use Rasuvaeff\Understudy\Tests\Fixture\FluentBuilder;
+use Rasuvaeff\Understudy\Tests\Fixture\Unify\SelfReturn;
 use Rasuvaeff\Understudy\Tests\Fixture\Wire\Repository;
 use Rasuvaeff\Understudy\Understudy;
 use Testo\Assert;
@@ -265,6 +266,32 @@ final class TypeDefaultResolverTest
 
         Assert::instanceOf($value, Repository::class);
         Assert::instanceOf($value, \Countable::class);
+    }
+
+    /** The depth limit of one holds for an intersection as for a single class. */
+    #[DataProvider('intersectionProvider')]
+    public function aNestedDoubleDoesNotInventAnIntersection(string $returnType): void
+    {
+        Expect::exception(NoDefaultValue::class);
+
+        TypeDefaultResolver::forSignature('Contract', $this->signature($returnType), 'method', new RuntimeContext(), nested: true);
+    }
+
+    /**
+     * `self` names the contract, on every PHP version: 8.3 and 8.4 hand the
+     * bare keyword over in Reflection, and it used to have no default there.
+     */
+    public function selfAnswersWithANestedDoubleOfTheContract(): void
+    {
+        $double = Understudy::for(SelfReturn::class);
+
+        $copy = $double->copy();
+
+        Assert::instanceOf($copy, SelfReturn::class);
+        Assert::false($copy === $double);
+
+        Expect::exception(NoDefaultValue::class);
+        $copy->copy();
     }
 
     /**

@@ -241,7 +241,14 @@ seconds instead of the full run's minute — and the full run stays the gate.
   the way out is not a suppression but moving the reference to where Psalm never
   looks. `Runtime::referenceSlot()` hands back a plain `ReferenceSlot` object by
   value, and the generated method returns `$slot->value` from its `&` signature.
+  A forwarded by-reference method is the second case: `ReferenceSlot::bind()`
+  passes the call through a plain `callable`, whose type says nothing about
+  references, and the slot then IS the real object's storage —
+  `DoubleState::$forwardedSlots` marks it, so a configured answer replaces the
+  slot instead of writing into the real object.
   Zero `@psalm-suppress`, zero baseline, zero `issueHandlers` — keep it that way.
+  `<classesComparedByValue>` in `psalm.xml` is a declaration, not a suppression:
+  `specEquals()` compares two matchers by value on purpose. It needs Psalm 7.48.
 - **`DoubleState::hasActionFor()` must walk expectations exactly as the
   dispatcher does.** Same accessor, same order, stop at the first match and
   answer with *its* `hasAction()`. Asking "does some matching expectation have

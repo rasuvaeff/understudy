@@ -349,7 +349,8 @@ are refused at registration with `ConflictingExpectation`. Combine behaviour
 and count in one registration — `expect(...)->returns(...)` or
 `when(...)->times(n)` — and declare a repeated count once with `times()`.
 A broad stub under a narrower expectation (overlap, not equality) still
-composes as documented.
+composes as documented. Two `expect()` told apart only by `where()` compose
+too, provided the one declared first carries the guard.
 
 An expectation without an action still answers: counting and answering are
 separate concerns, so `expect(fn () => $repo->count())` is complete on its own

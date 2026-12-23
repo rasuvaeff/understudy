@@ -191,6 +191,10 @@ final class TargetUnifier
         return true;
     }
 
+    /**
+     * @param \ReflectionClass<object> $implementationClass
+     * @param \ReflectionClass<object> $requiredClass
+     */
     private static function parameterTypeSatisfies(
         ?\ReflectionType $implementation,
         ?\ReflectionType $required,

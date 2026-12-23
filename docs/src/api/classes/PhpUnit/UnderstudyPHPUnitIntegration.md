@@ -9,7 +9,7 @@ description: "Ends every PHPUnit test with understudy's own bookkeeping done for
 
 `Rasuvaeff\Understudy\PhpUnit\UnderstudyPHPUnitIntegration`
 
-**Trait** — **Package:** [rasuvaeff/understudy-phpunit](https://github.com/rasuvaeff/understudy-phpunit) — [Source](https://github.com/rasuvaeff/understudy-phpunit/blob/e97f168a2bf660f04e47c49abca71c91ddf0961a/src/PhpUnit/UnderstudyPHPUnitIntegration.php#L86) — **Version:** v1.1.1
+**Trait** — **Package:** [rasuvaeff/understudy-phpunit](https://github.com/rasuvaeff/understudy-phpunit) — [Source](https://github.com/rasuvaeff/understudy-phpunit/blob/0f8e8c9ef2fefd8205539eaf8fe47a5635ad0b1b/src/PhpUnit/UnderstudyPHPUnitIntegration.php#L86) — **Version:** v1.1.2
 
 Ends every PHPUnit test with understudy's own bookkeeping done for it.
 

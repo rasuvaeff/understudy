@@ -1,12 +1,27 @@
 # Changelog
 
-## Unreleased
+## 1.2.4 — 2026-12-23
 
 - **Fixed:** Psalm 7.24 resolves literal member names in `$property->{$name}()`
   calls and flags the 8.4-only `ReflectionProperty` members (`isAbstract`,
   `getHooks`, `hasHooks`, `isPrivateSet`, `isProtectedSet`) as undefined under
   8.3 analysis. The calls now go through the same member-name-as-parameter
   idiom the runtime `Forwarder` already uses — no behavior change.
+- **Fixed:** a loose `: self` method answers with a nested double of the
+  contract on every PHP version. On 8.3 and 8.4 it raised `NoDefaultValue`,
+  because Reflection hands over the bare keyword there.
+- **Fixed:** the one-level depth limit of loose defaults now holds for an
+  intersection return (`: A&B`) too: a nested double refuses to invent another
+  one. Register a factory or stub the call where a test relied on the chain.
+- **Fixed:** under `forwarding()` a by-reference method hands out the real
+  method's reference. It used to be a copy, so a write through it never reached
+  the real object.
+- **Fixed:** two `expect()` for the same arguments told apart by `where()` no
+  longer raise `ConflictingExpectation`, provided the one declared first carries
+  the guard.
+- Docs: the security section names what `bypassFinals()` reads, and the mutation
+  gate is no longer described as a 0.x policy. The memory figure per double is
+  corrected to the 635–650 B it has been since 1.2.0.
 
 ## 1.2.3 — 2026-11-27
 
