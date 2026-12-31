@@ -91,6 +91,7 @@ final class MigrationGuideTest
     {
         foreach (['mockery', 'phpunit'] as $guide) {
             preg_match_all('~^```php[ ]*\n(.*?)^```$~ms', self::guide($guide), $blocks);
+            self::assertFound($guide, count($blocks[1]));
 
             foreach ($blocks[1] as $index => $code) {
                 $throws = preg_match('~//\s*(\w+)$~m', $code, $match) === 1 && class_exists('Rasuvaeff\Understudy\Exception\\' . $match[1]);
@@ -116,6 +117,9 @@ final class MigrationGuideTest
             preg_match_all('~(Arg|Understudy|\$captor)(?:::|->)(\w+)\(~', $translations, $calls, PREG_SET_ORDER);
             preg_match_all('~(?:[`)…])->(\w+)\(~u', $translations, $chained);
 
+            self::assertFound($guide, count($calls));
+            self::assertFound($guide, count($chained[1]));
+
             foreach ($calls as [, $owner, $method]) {
                 yield $guide . ': ' . $owner . ' ' . $method => [$owners[$owner], $method];
             }
@@ -134,8 +138,16 @@ final class MigrationGuideTest
         return (string) preg_replace('~^(\$\w+->.+);\s*// (true|false|null|[\d.]+)\b.*$~m', 'Assert::same($1, $2);', $code);
     }
 
+    /** A renamed fence or a reshaped table must not turn the check into nothing. */
+    private static function assertFound(string $guide, int $count): void
+    {
+        if ($count === 0) {
+            throw new \LogicException(sprintf('Nothing to check was found in the %s guide', $guide));
+        }
+    }
+
     private static function guide(string $name): string
     {
-        return (string) file_get_contents(self::GUIDES . $name . '.md');
+        return str_replace("\r\n", "\n", (string) file_get_contents(self::GUIDES . $name . '.md'));
     }
 }

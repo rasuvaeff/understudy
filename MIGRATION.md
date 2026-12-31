@@ -270,7 +270,13 @@ $repo->contains(new Book('Dune'));   // true
 ```
 
 `Arg::equalTo()` asks for the same class and equal properties, and stays strict
-about scalars: `'7'` is not `7`.
+about the scalars inside:
+
+```php
+when(fn () => $repo->contains(Arg::equalTo(new Book('7'))))->returns(true);
+$repo->contains(new Book('7'));    // true
+$repo->contains(new Book('7.0'));  // false: `==` would call them equal
+```
 
 ### `willReturnMap()` has no single equivalent
 
