@@ -28,33 +28,41 @@ here, and the sections after it cover what a mechanical translation gets wrong.
 | Mockery | Understudy | Notes |
 |---|---|---|
 | `Mockery::mock(BookRepository::class)` | `Understudy::for(BookRepository::class)` | |
+| `Mockery::mock(BookRepository::class, ['count' => 3])` | `Understudy::for(BookRepository::class)` and one `when()` per entry | |
+| `Mockery::spy(BookRepository::class)` | `Understudy::for(BookRepository::class)` | every double records its calls |
 | `$mock->shouldReceive('find')` | `when(fn () => $mock->find(...))` | a real call; no method-name string |
 | `->once()` / `->twice()` / `->times(3)` | `expect(fn () => …)->times(3)` | an `expect()` is checked by `verifyAll()` or the adapter |
+| `->never()` | `expect(…)->times(0)` | |
 | `->atLeast()->once()` | `expect(…)->times(1, null)` | |
 | `->andReturn($book)` | `->returns($book)` | |
 | `->andReturnUsing(fn …)` | `->answers(fn (Invocation $i) => …)` | arguments come from `$i->args` |
+| `->andReturnSelf()` | `->returns($mock)` | the double itself |
+| `->andReturnTrue()` / `->andReturnNull()` | `->returns(true)` / `->returns(null)` | |
+| `->andReturnArg(0)` | `->answers(fn (Invocation $i) => $i->args[0])` | |
 | `->andThrow(new NotFound())` | `->throws(new NotFound())` | |
 | `->andReturn($a, $b)` | `->returns($a, $b)` | one per call, last repeats |
 | `->with(123, Mockery::any())` | inside the closure: `find(123, Arg::any())` | |
 | `Mockery::on(fn ($x) => …)` | `Arg::satisfies(fn ($x) => …)` | |
 | `->withArgs(fn ($from, $to) => …)` | `->where(fn ($from, $to) => …)` | a joint constraint over the whole argument list |
 | `Mockery::type(Foo::class)` | `Arg::instanceOf(Foo::class)` | |
-| `->withAnyArgs()` | inside the closure: `method(Arg::rest())` | also the escape from spelling a wide signature: `method('svc', Arg::rest())` |
+| `->withAnyArgs()`, or no `with()` at all | inside the closure: `method(Arg::rest())` | also the escape from spelling a wide signature: `method('svc', Arg::rest())` |
 | `Mockery::capture($x)` | `Arg::captor(X::class)` + `$captor->capture()` | `last()` / `all()` are typed through the class-string — no `instanceof` at the read site |
 | `$mock->shouldNotHaveReceived('save')` | `Understudy::unused($mock)` | or `verify(…, never: true)` for one call |
 | `$mock->shouldHaveReceived('save')` | `verify(fn () => $mock->save(…))` | after the fact |
+| `->shouldHaveReceived('save')->once()->withArgs(fn …)` | `verify(fn () => $mock->save(Arg::rest()), times: 1, where: fn …)` | |
 | `->ordered()` | `expect(…)->ordered()` | or `verifySequence()` / `expectSequence()` for a whole protocol |
 | `->makePartial()` / `Mockery::spy($real)` | `Understudy::delegate(Contract::class, $real)` + stubs on top | a stub wins, everything else runs for real — and is recorded. Pass the **class** to get what `makePartial()` does with a self-call: the bodies run on the double, so `$this->other()` meets your stub. An interface there proxies instead |
+| `Mockery::mock(Token::class, [$options])->makePartial()` | `Understudy::delegate(Token::class, new Token($options))` | the constructor runs once, on the real object |
 | `Mockery::close()` | the adapter's `reset()`, or your own teardown | |
 
 ## The traps
 
-These four survive a mechanical translation and change what the test asserts.
+These survive a mechanical translation and change what the test asserts.
 
 ### `shouldReceive()->once()` used as setup
 
-```php
-// Mockery: often written just to make the call answer something
+```php [Mockery]
+// often written just to make the call answer something
 $mock->shouldReceive('find')->once()->andReturn($book);
 ```
 
@@ -67,8 +75,7 @@ Translate to `expect()` only where the count was the point.
 
 ### A spy that counted every call
 
-```php
-// Mockery
+```php [Mockery]
 $spy->shouldHaveReceived('save')->times(2);
 ```
 
@@ -94,6 +101,28 @@ install the adapter and delete the call rather than replacing it with
 `Understudy::reset()` — the adapter's reset runs in `finally`, so it also
 covers the tests that failed.
 
+### A suite that never closed the container
+
+`->once()` is only a claim if something calls `Mockery::close()`: a
+`tearDown()`, or the `MockeryPHPUnitIntegration` trait. A suite with neither
+passes whatever the counts are. With the adapter installed every `expect()` is
+checked, so such a suite can go red on its first run here. Read those failures
+one by one: each is either a defect the counts were meant to catch or a count
+that was never true.
+
+### `with()` compares loosely
+
+Mockery matches scalars and arrays with `==`, and a string that names a class
+matches any instance of it. Here an argument matches by `===`:
+
+```php
+when(fn () => $repo->find(7))->returns($book);          // 7, never '7' or 7.0
+when(fn () => $repo->save(Arg::instanceOf(Book::class)))->returns(null);   // was: ->with(Book::class)
+```
+
+An object has to be the same instance in both libraries. For one that is equal
+but built elsewhere, say `Arg::equalTo($book)`.
+
 ### A stub and an expectation for the same call
 
 Mockery lets you keep adding to one `shouldReceive` chain. Understudy refuses a
@@ -112,7 +141,7 @@ Say both things in one registration: `expect(…)->returns(…)`, or
 
 ### `alias:` and `overload:`
 
-```php
+```php [Mockery]
 Mockery::mock('alias:App\Registry');
 Mockery::mock('overload:App\Mailer');
 ```
@@ -126,6 +155,35 @@ collaborator a contract, take it through the constructor, and double it.
 Where the class is final and not yours to change,
 [`bypassFinals()`](https://rasuvaeff.github.io/understudy/guide/doubles/final-classes) is the narrow escape, and it
 covers a class — not a static call.
+
+### `shouldAllowMockingProtectedMethods()`
+
+A specification is a real call, and PHP does not let a test call a protected
+method. Widen it in a subclass that exists for the test, then delegate to that:
+
+```php
+class OpenCheckout extends Checkout
+{
+    public function discount(): float
+    {
+        return parent::discount();
+    }
+}
+
+$checkout = Understudy::delegate(OpenCheckout::class, new OpenCheckout());
+when(fn () => $checkout->discount())->returns(0.5);
+
+$checkout->total(100.0);   // 50.0: the real total() met the stub
+```
+
+The same subclass is the way to call a protected method that a Mockery partial
+used to expose.
+
+### Partials of an abstract class
+
+`makePartial()` on an abstract class gives an object without a real one behind
+it. `delegate()` needs a real object, so the test declares the smallest concrete
+subclass and delegates to an instance of that.
 
 ### Method-name strings anywhere
 
@@ -157,7 +215,9 @@ body, so the adapter cannot mask the error that actually happened.
 # Migrating from PHPUnit
 
 For suites using PHPUnit's own `createMock()` / `createStub()`. Verified
-against PHPUnit 12.5.33; the mapping holds for 10 through 13.
+against PHPUnit 12.5.33; the mapping holds for 10 through 13. The adapter needs
+PHPUnit 11.5.50 or newer. On 10, call `Understudy::verifyAll()` in
+`assertPostConditions()` and `Understudy::reset()` in `tearDown()`.
 
 > **Also rendered outside the site**
 >
@@ -172,16 +232,17 @@ against PHPUnit 12.5.33; the mapping holds for 10 through 13.
 | `->expects($this->once())->method('find')` | `expect(fn () => $repo->find(…))` |
 | `$this->once()` / `never()` / `exactly(n)` | `times(1)` / `times(0)` / `times(n)` |
 | `$this->any()` | no `expect()` at all — use `when()` |
-| `$this->atLeast(n)` | `times(n, null)` |
+| `$this->atLeast(n)` / `atLeastOnce()` | `times(n, null)` / `times(1, null)` |
+| `->method('find')` with no `->with()` | in the closure: `find(Arg::rest())` |
 | `->with(123, $this->anything())` | in the closure: `find(123, Arg::any())` |
-| `$this->equalTo($v)` | the literal `$v` |
+| `->with($v)` / `$this->equalTo($v)` | a scalar: the literal `$v`; an object or an array of objects: `Arg::equalTo($v)` |
 | `$this->identicalTo($v)` | `Arg::same($v)` |
 | `$this->isInstanceOf(Foo::class)` | `Arg::instanceOf(Foo::class)` |
 | `$this->callback(fn ($x) => …)` | `Arg::satisfies(fn ($x) => …)` |
 | `$this->isType('int')` | `Arg::int()` |
 | `$this->stringContains($s)` | `Arg::string(matches: '/…/')` |
 | `->willReturn($v)` | `->returns($v)` |
-| `->willReturnCallback(fn …)` | `->answers(fn (Invocation $i) => …)` |
+| `->willReturnCallback(fn …)` | `->answers(fn (Invocation $i) => …)`; an existing callback takes `...$i->args` |
 | `->willThrowException($e)` | `->throws($e)` |
 | `->willReturn(1, 2)` / `willReturnOnConsecutiveCalls(1, 2)` | `->returns(1, 2)` — one form for both |
 | `->willReturnSelf()` | `->returns($double)` |
@@ -192,7 +253,30 @@ against PHPUnit 12.5.33; the mapping holds for 10 through 13.
 | automatic reset between tests | the [PHPUnit adapter](https://rasuvaeff.github.io/understudy/adapters/phpunit) trait |
 | Pest's own `expect()` | `expect as expectCall`, or `Understudy::expect()` |
 
-## Three differences that are not one-to-one
+## Four differences that are not one-to-one
+
+### `with($object)` compares by value; here it is identity
+
+PHPUnit wraps a bare argument in `equalTo()`, which is `==`. A specification
+matches by `===`, so an equal object that the code under test built itself does
+not match:
+
+```php
+when(fn () => $repo->contains(new Book('Dune')))->returns(true);
+$repo->contains(new Book('Dune'));   // false: another instance
+
+when(fn () => $repo->contains(Arg::equalTo(new Book('Dune'))))->returns(true);
+$repo->contains(new Book('Dune'));   // true
+```
+
+`Arg::equalTo()` asks for the same class and equal properties, and stays strict
+about the scalars inside:
+
+```php
+when(fn () => $repo->contains(Arg::equalTo(new Book('7'))))->returns(true);
+$repo->contains(new Book('7'));    // true
+$repo->contains(new Book('7.0'));  // false: `==` would call them equal
+```
 
 ### `willReturnMap()` has no single equivalent
 
@@ -215,11 +299,12 @@ closer to the original.
 
 ### `expects()` is both count and behaviour; here they can be separate
 
-```php
-// PHPUnit
+```php [PHPUnit]
 $repo->expects($this->once())->method('find')->with(7)->willReturn($book);
+```
 
-// Understudy — one registration, both things
+```php
+// one registration, both things
 expect(fn () => $repo->find(7))->returns($book);
 ```
 

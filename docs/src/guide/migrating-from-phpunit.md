@@ -6,7 +6,9 @@ description: "createMock and createStub mapped verb by verb, the matcher transla
 # Migrating from PHPUnit
 
 For suites using PHPUnit's own `createMock()` / `createStub()`. Verified
-against PHPUnit 12.5.33; the mapping holds for 10 through 13.
+against PHPUnit 12.5.33; the mapping holds for 10 through 13. The adapter needs
+PHPUnit 11.5.50 or newer. On 10, call `Understudy::verifyAll()` in
+`assertPostConditions()` and `Understudy::reset()` in `tearDown()`.
 
 ::: tip Also rendered outside the site
 This guide and [Migrating from Mockery](/guide/migrating-from-mockery) are the
@@ -21,16 +23,17 @@ same document as `MIGRATION.md` in the repository.
 | `->expects($this->once())->method('find')` | `expect(fn () => $repo->find(…))` |
 | `$this->once()` / `never()` / `exactly(n)` | `times(1)` / `times(0)` / `times(n)` |
 | `$this->any()` | no `expect()` at all — use `when()` |
-| `$this->atLeast(n)` | `times(n, null)` |
+| `$this->atLeast(n)` / `atLeastOnce()` | `times(n, null)` / `times(1, null)` |
+| `->method('find')` with no `->with()` | in the closure: `find(Arg::rest())` |
 | `->with(123, $this->anything())` | in the closure: `find(123, Arg::any())` |
-| `$this->equalTo($v)` | the literal `$v` |
+| `->with($v)` / `$this->equalTo($v)` | a scalar: the literal `$v`; an object or an array of objects: `Arg::equalTo($v)` |
 | `$this->identicalTo($v)` | `Arg::same($v)` |
 | `$this->isInstanceOf(Foo::class)` | `Arg::instanceOf(Foo::class)` |
 | `$this->callback(fn ($x) => …)` | `Arg::satisfies(fn ($x) => …)` |
 | `$this->isType('int')` | `Arg::int()` |
 | `$this->stringContains($s)` | `Arg::string(matches: '/…/')` |
 | `->willReturn($v)` | `->returns($v)` |
-| `->willReturnCallback(fn …)` | `->answers(fn (Invocation $i) => …)` |
+| `->willReturnCallback(fn …)` | `->answers(fn (Invocation $i) => …)`; an existing callback takes `...$i->args` |
 | `->willThrowException($e)` | `->throws($e)` |
 | `->willReturn(1, 2)` / `willReturnOnConsecutiveCalls(1, 2)` | `->returns(1, 2)` — one form for both |
 | `->willReturnSelf()` | `->returns($double)` |
@@ -41,7 +44,30 @@ same document as `MIGRATION.md` in the repository.
 | automatic reset between tests | the [PHPUnit adapter](/adapters/phpunit) trait |
 | Pest's own `expect()` | `expect as expectCall`, or `Understudy::expect()` |
 
-## Three differences that are not one-to-one
+## Four differences that are not one-to-one
+
+### `with($object)` compares by value; here it is identity
+
+PHPUnit wraps a bare argument in `equalTo()`, which is `==`. A specification
+matches by `===`, so an equal object that the code under test built itself does
+not match:
+
+```php
+when(fn () => $repo->contains(new Book('Dune')))->returns(true);
+$repo->contains(new Book('Dune'));   // false: another instance
+
+when(fn () => $repo->contains(Arg::equalTo(new Book('Dune'))))->returns(true);
+$repo->contains(new Book('Dune'));   // true
+```
+
+`Arg::equalTo()` asks for the same class and equal properties, and stays strict
+about the scalars inside:
+
+```php
+when(fn () => $repo->contains(Arg::equalTo(new Book('7'))))->returns(true);
+$repo->contains(new Book('7'));    // true
+$repo->contains(new Book('7.0'));  // false: `==` would call them equal
+```
 
 ### `willReturnMap()` has no single equivalent
 
@@ -64,11 +90,12 @@ closer to the original.
 
 ### `expects()` is both count and behaviour; here they can be separate
 
-```php
-// PHPUnit
+```php [PHPUnit]
 $repo->expects($this->once())->method('find')->with(7)->willReturn($book);
+```
 
-// Understudy — one registration, both things
+```php
+// one registration, both things
 expect(fn () => $repo->find(7))->returns($book);
 ```
 
