@@ -586,11 +586,12 @@ seconds instead of the full run's minute — and the full run stays the gate.
   no file and the script silently drops to lint-only — and it must be added to
   the `examples` script in `composer.json`, or `build` will not run it. A
   helper is prefixed with `_`, which is what marks it an include.
-- **CI workflows are SHA-pinned.** Every `uses:` in `.github/workflows/*.yml`
-  references a 40-char commit SHA with a `# vN` trailing comment. Never revert
-  to floating `@vN` tags. Updates go through Dependabot. Workflows carry
-  `permissions: { contents: read }` and `persist-credentials: false` on every
-  checkout. Verify with `zizmor --persona=auditor .github/`.
+- **CI steps live in [`rasuvaeff/ci`](https://github.com/rasuvaeff/ci).** The
+  workflows here keep the jobs, their names and the PHP matrix, and call
+  `rasuvaeff/ci/<action>@v1`. Fix a step there, not here. Job names are
+  required checks and `release.yml` looks them up: do not rename them. Any
+  other `uses:` must reference a 40-char commit SHA with a `# vN` comment.
+  Verify with `zizmor --persona=auditor .github/`.
 
 ## The documentation site
 
