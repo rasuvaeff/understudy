@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Documentation:** the migration guides were checked by converting two public suites (`league/oauth2-client`
+  on Mockery, `laminas/laminas-httphandlerrunner` on PHPUnit mocks). Corrected: PHPUnit's `equalTo($object)`
+  is `Arg::equalTo($object)`, not the literal. Added: answers given in an array, `spy()` without an object,
+  a call without `with()`, partials with constructor arguments, of an abstract class and with protected
+  methods, loose comparison in Mockery, suites that never close the container, PHPUnit 10 without the
+  adapter. Every example in the guides now runs in the test suite.
+
 ## 1.2.4 — 2026-12-23
 
 - **Fixed:** Psalm 7.24 resolves literal member names in `$property->{$name}()`
